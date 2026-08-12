@@ -1,0 +1,2096 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fabify 3D</title>
+  
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            width: 100%;
+            height: 70px;
+            background: #fff;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 50px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* LOGO */
+
+        .logo {
+            width: 180px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            color: #071f38;
+
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        /* NAVIGATION */
+
+        .nav {
+            flex: 1;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 35px;
+        }
+
+        .nav a {
+            text-decoration: none;
+
+            color: #071f38;
+
+            font-size: 15px;
+            font-weight: 500;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #078bb5;
+        }
+
+        .nav a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -8px;
+
+            width: 0;
+            height: 2px;
+
+            background: #078bb5;
+
+            transition: 0.3s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* RIGHT BUTTON */
+
+        .header-left {
+            width: 180px;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .quote-btn {
+            background: #078bb5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+
+            border-radius: 6px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .quote-btn:hover {
+            background: #056f92;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 5px 15px rgba(7,139,181,0.3);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            width: 100%;
+            height: 430px;
+
+            position: relative;
+
+            background-image:
+                linear-gradient(
+                    rgba(2, 28, 47, 0.78),
+                    rgba(2, 45, 60, 0.78)
+                ),
+                url("hero.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            width: 50%;
+            padding-left: 50px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+
+            max-width: 550px;
+
+            margin-bottom: 25px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+
+            background: #078bb5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 22px;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #056f92;
+
+            transform: translateY(-3px);
+        }
+
+        .hero-info {
+            margin-top: 15px;
+
+            color: #a8d9e9;
+
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .header {
+                padding: 0 20px;
+            }
+
+            .nav {
+                gap: 18px;
+            }
+
+            .nav a {
+                font-size: 13px;
+            }
+
+            .logo {
+                width: 130px;
+            }
+
+            .header-left {
+                width: 130px;
+            }
+
+            .quote-btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                height: auto;
+                min-height: 70px;
+
+                flex-wrap: wrap;
+
+                padding: 12px 15px;
+            }
+
+            .logo {
+                width: auto;
+            }
+
+            .nav {
+                order: 3;
+
+                width: 100%;
+
+                overflow-x: auto;
+
+                justify-content: center;
+
+                padding: 10px 0;
+
+                gap: 22px;
+            }
+
+            .header-left {
+                width: auto;
+                margin-left: auto;
+            }
+
+            .hero {
+                height: 500px;
+            }
+
+            .hero-content {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background: #078bb5;
+    color: #fff;
+    width: 100%;
+}
+
+/* Main Footer Container */
+
+.footer-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 60px;
+  background: #078bb5;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+/* ==============================
+   LOGO
+============================== */
+
+.footer-logo {
+    width: 35%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    transition: .4s ease;
+}
+
+.footer-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ==============================
+   COMPANY INFORMATION
+============================== */
+
+.footer-info {
+    width: 65%;
+}
+
+.footer-info h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+
+    color: #fff;
+
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-info h2::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 50px;
+    height: 3px;
+
+    background: #036576;
+
+    border-radius: 10px;
+}
+
+.footer-info p {
+    max-width: 700px;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #eaf8fc;
+
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.footer-contact a:hover {
+    color: #071f38;
+    transform: translateX(5px);
+}
+
+.footer-contact i {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.18);
+
+    color: #fff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+}
+
+/* ==============================
+   SOCIAL MEDIA
+============================== */
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    color: #fff;
+
+    background: rgba(255,255,255,.15);
+
+    transition: .35s;
+}
+
+.footer-social a:hover {
+    transform: translateY(-5px);
+}
+
+.footer-social .whatsapp:hover {
+    background: #25D366;
+}
+
+.footer-social .facebook:hover {
+    background: #1877F2;
+}
+
+.footer-social .instagram:hover {
+    background: #E4405F;
+}
+
+/* ==============================
+   FOOTER BOTTOM
+============================== */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.25);
+
+    text-align: center;
+
+    padding: 18px 20px;
+
+    background: #067a9f;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 13px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .footer-container {
+        padding: 45px 30px;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 35px;
+
+        text-align: center;
+    }
+
+    .footer-logo {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-logo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .footer-info {
+        width: 100%;
+    }
+
+    .footer-info h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-info p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-contact {
+        align-items: center;
+    }
+
+    .footer-contact a:hover {
+        transform: translateY(-2px);
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .footer-container {
+        padding: 35px 20px;
+    }
+
+    .footer-info h2 {
+        font-size: 21px;
+    }
+
+    .footer-info p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .footer-contact a {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+}
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+
+            max-width: 1250px;
+
+            margin: 100px auto;
+
+            padding: 0 25px;
+
+        }
+
+
+        .section-header {
+
+            display: flex;
+
+            align-items: end;
+
+            justify-content: space-between;
+
+            margin-bottom: 35px;
+
+            gap: 20px;
+
+        }
+
+
+        .section-number {
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .section-title {
+
+            font-size: 40px;
+
+            margin: 8px 0;
+
+        }
+
+
+        .section-description {
+
+            color: #667085;
+
+            max-width: 650px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================
+           GALLERY
+        ========================= */
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .project-card {
+
+            background: white;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            border: 1px solid #eaecf0;
+
+            cursor: pointer;
+
+            transition: .35s;
+
+            box-shadow:
+                0 8px 25px rgba(16,24,40,.05);
+
+        }
+
+
+        .project-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 45px rgba(16,24,40,.12);
+
+        }
+
+
+        .project-image {
+
+            width: 100%;
+
+            height: 190px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #e5e7eb;
+
+        }
+
+
+        .project-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: .5s;
+
+        }
+
+
+        .project-card:hover
+        .project-image img {
+
+            transform: scale(1.08);
+
+        }
+
+
+        .image-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(0,0,0,.55),
+                    transparent
+                );
+
+            opacity: 0;
+
+            transition: .3s;
+
+        }
+
+
+        .project-card:hover
+        .image-overlay {
+
+            opacity: 1;
+
+        }
+
+
+        .view-text {
+
+            position: absolute;
+
+            left: 50%;
+
+            top: 50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            background: white;
+
+            color: #111827;
+
+            padding: 9px 16px;
+
+            border-radius: 25px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            opacity: 0;
+
+            transition: .3s;
+
+        }
+
+
+        .project-card:hover
+        .view-text {
+
+            opacity: 1;
+
+        }
+
+
+        .project-info {
+
+            padding: 15px;
+
+        }
+
+
+        .project-info h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 5px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+        .project-info span {
+
+            color: #667085;
+
+            font-size: 11px;
+
+        }
+
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(2,6,23,.82);
+
+            backdrop-filter:
+                blur(8px);
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 1000;
+
+        }
+
+
+        .modal.active {
+
+            display: flex;
+
+        }
+
+
+        .modal-box {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            max-height: 90vh;
+
+            overflow: auto;
+
+            background: white;
+
+            border-radius: 25px;
+
+            position: relative;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 1fr;
+
+            overflow: hidden;
+
+            animation:
+                modalOpen .35s ease;
+
+        }
+
+
+        @keyframes modalOpen {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px)
+                    scale(.96);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        .modal-image {
+
+            min-height: 500px;
+
+            background: #e5e7eb;
+
+        }
+
+
+        .modal-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        .modal-details {
+
+            padding: 55px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+        }
+
+
+        .details-label {
+
+            color: #2563eb;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .modal-details h2 {
+
+            font-size: 35px;
+
+            margin: 15px 0;
+
+        }
+
+
+        .modal-description {
+
+            color: #667085;
+
+            line-height: 1.8;
+
+            font-size: 15px;
+
+        }
+
+
+        .price {
+
+            margin: 25px 0;
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+        }
+
+
+        .price span {
+
+            font-size: 13px;
+
+            color: #667085;
+
+            font-weight: 400;
+
+        }
+
+
+        .book-button {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+        }
+
+
+        .book-button:hover {
+
+            background: #1d4ed8;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .close {
+
+            position: absolute;
+
+            right: 15px;
+
+            top: 15px;
+
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            z-index: 5;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.15);
+
+        }
+
+
+
+        /* =========================
+           BOOKING
+        ========================= */
+
+        .booking-box {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 480px;
+
+            border-radius: 25px;
+
+            padding: 40px;
+
+            position: relative;
+
+        }
+
+
+        .booking-box h2 {
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .booking-box p {
+
+            color: #667085;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .booking-form {
+
+            display: grid;
+
+            gap: 14px;
+
+        }
+
+
+        .booking-form input,
+        .booking-form textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            border: 1px solid #d0d5dd;
+
+            outline: none;
+
+            font-family: inherit;
+
+        }
+
+
+        .booking-form input:focus,
+        .booking-form textarea:focus {
+
+            border-color: #2563eb;
+
+        }
+
+
+        .booking-form textarea {
+
+            height: 120px;
+
+            resize: none;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #020617;
+
+            color: white;
+
+            padding: 50px 25px;
+
+            text-align: center;
+
+        }
+
+
+        footer p {
+
+            color: #94a3b8;
+
+            margin-top: 10px;
+
+        }
+
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 1100px) {
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(4, 1fr);
+
+            }
+
+        }
+
+
+        @media(max-width: 850px) {
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+
+            .modal-box {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .modal-image {
+
+                min-height: 320px;
+
+            }
+
+
+            .modal-details {
+
+                padding: 30px;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 12px;
+
+            }
+
+
+            .project-image {
+
+                height: 160px;
+
+            }
+
+
+            .hero-content {
+
+                margin-top: 60px;
+
+            }
+
+
+            .section-title {
+
+                font-size: 30px;
+
+            }
+
+
+            .section-header {
+
+                display: block;
+
+            }
+
+        }
+
+
+        @media(max-width: 400px) {
+
+            .gallery {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .project-image {
+
+                height: 220px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <a href="index.html">
+
+            <img src="photo_2026-08-08_19-51-47.jpg" alt="Fabify 3D">
+
+            <span>FABIFY 3D</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="about.html">
+            About Us
+        </a>
+
+        <a href="project.html">
+            Products
+        </a>
+
+        <a href="sales.html">
+            Sales
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <!-- BUTTON -->
+
+    <div class="header-left">
+
+        <a href="upload.html" class="quote-btn">
+            Get a Quote →
+        </a>
+
+    </div>
+
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            3D Printed.<br>
+            Built for You.
+        </h1>
+
+        <p>
+            High-quality products designed with precision, creativity, 
+            and attention to detail. We offer a wide range of innovative 
+            products made to meet different needs, combining excellent quality, 
+            modern designs, and reliable performance.
+
+        </p>
+
+        <a href="upload.html" class="upload-btn">
+            ↑ Upload Your STL File
+        </a>
+
+        <div class="hero-info">
+            ✓ Secure • Fast • Reliable
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     PREVIOUS PROJECTS
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                01 — PREVIOUS WORK
+            </span>
+
+
+            <h2 class="section-title">
+                Previous Projects
+            </h2>
+
+
+            <p class="section-description">
+
+                Explore a selection of our
+                previous professional projects
+                and creative designs.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="gallery"
+         id="previousProjects">
+
+        <!-- JavaScript will create 15 cards -->
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     GRADUATION PROJECTS
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                02 — GRADUATION WORK
+            </span>
+
+
+            <h2 class="section-title">
+                Graduation Projects
+            </h2>
+
+
+            <p class="section-description">
+
+                Professional graduation projects
+                created with innovative ideas
+                and modern 3D printing technology.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="gallery"
+         id="graduationProjects">
+
+        <!-- 15 cards -->
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     3D PRODUCTS
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                03 — PRODUCTS
+            </span>
+
+
+            <h2 class="section-title">
+                Our 3D Printed Products
+            </h2>
+
+
+            <p class="section-description">
+
+                Discover our customized
+                3D printed products made
+                with high precision and quality.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="gallery"
+         id="printedProducts">
+
+        <!-- 15 cards -->
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DETAILS MODAL
+========================= -->
+
+<div class="modal"
+     id="detailsModal">
+
+
+    <div class="modal-box">
+
+
+        <button class="close"
+                onclick="closeDetails()">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-image">
+
+            <img id="modalImage"
+                 src="">
+
+        </div>
+
+
+        <div class="modal-details">
+
+            <span class="details-label">
+                PROJECT DETAILS
+            </span>
+
+
+            <h2 id="modalTitle">
+                Project Name
+            </h2>
+
+
+            <p class="modal-description"
+               id="modalDescription">
+
+                Project description goes here.
+
+            </p>
+
+
+            <div class="price">
+
+                $<span id="modalPrice">
+                    150
+                </span>
+
+                <span>
+                    USD
+                </span>
+
+            </div>
+
+
+            <button class="book-button"
+                    onclick="openBooking()">
+
+                Book Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     BOOKING MODAL
+========================= -->
+
+<div class="modal"
+     id="bookingModal">
+
+
+    <div class="booking-box">
+
+
+        <button class="close"
+                onclick="closeBooking()">
+
+            ×
+
+        </button>
+
+
+        <h2>
+            Book This Project
+        </h2>
+
+
+        <p>
+
+            Fill in your details
+            and our team will contact you.
+
+        </p>
+
+
+        <form class="booking-form"
+              onsubmit="submitBooking(event)">
+
+
+            <input
+                type="text"
+                placeholder="Your Name"
+                required>
+
+
+            <input
+                type="tel"
+                placeholder="Phone Number"
+                required>
+
+
+            <input
+                type="email"
+                placeholder="Email Address">
+
+
+            <textarea
+                placeholder="Tell us what you need...">
+            </textarea>
+
+
+            <button
+                type="submit"
+                class="book-button">
+
+                Send Booking
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+        <img src="photo_2026-08-08_19-51-47.jpg" alt="Company Logo">
+    </div>
+
+    <!-- Company Information -->
+    <div class="footer-info">
+
+        <h2>About Us</h2>
+
+        <p>
+            We specialize in high-quality 3D printed products
+            and graduation projects. We provide creative and
+            customized solutions with professional designs,
+            precise printing, and high-quality materials to
+            turn ideas into real products.
+        </p>
+
+        <!-- Contact Information -->
+        <div class="footer-contact">
+
+           <!-- Contact Information -->
+        <div class="footer-contact">
+
+            <a href="tel:+01553863799">
+                <i class="fas fa-phone"></i>
+                <span>+01553863799</span>
+            </a>
+
+            <a href="mailto:Fabify3D.info@gmail.com">
+                <i class="fas fa-envelope"></i>
+                <span>Fabify3D.info@gmail.com</span>
+            </a>
+
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-social">
+
+            <a href="https://wa.me/01553863799"
+               target="_blank"
+               class="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <a href="#"
+               target="_blank"
+               class="facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="#"
+               target="_blank"
+               class="instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Copyright -->
+<div class="footer-bottom">
+    <p>
+        © 2026 Fabify 3D - All Rights Reserved
+    </p>
+</div>
+
+
+<script>
+
+
+/* =====================================
+   PROJECT DATA
+===================================== */
+
+const previousProjects = [];
+
+const graduationProjects = [];
+
+const printedProducts = [];
+
+
+
+/* =====================================
+   CREATE 15 ITEMS
+===================================== */
+
+for (let i = 1; i <= 15; i++) {
+
+    previousProjects.push({
+
+        title:
+            `Previous Project ${i}`,
+
+        image:
+            `images/previous-${i}.jpg`,
+
+        description:
+            `A professional previous project created with modern design techniques, accurate 3D modeling and high-quality printing.`,
+
+        price:
+            100 + (i * 10)
+
+    });
+
+
+    graduationProjects.push({
+
+        title:
+            `Graduation Project ${i}`,
+
+        image:
+            `images/graduation-${i}.jpg`,
+
+        description:
+            `An innovative graduation project designed to combine creativity, technology and practical functionality.`,
+
+        price:
+            200 + (i * 15)
+
+    });
+
+
+    printedProducts.push({
+
+        title:
+            `3D Printed Product ${i}`,
+
+        image:
+            `images/product-${i}.jpg`,
+
+        description:
+            `A customized 3D printed product manufactured with precision and high-quality materials.`,
+
+        price:
+            50 + (i * 5)
+
+    });
+
+}
+
+
+
+/* =====================================
+   GENERATE CARDS
+===================================== */
+
+function createCards(
+    projects,
+    containerId
+) {
+
+
+    const container =
+        document.getElementById(
+            containerId
+        );
+
+
+    projects.forEach(
+        (project, index) => {
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "project-card";
+
+
+            card.innerHTML = `
+
+                <div class="project-image">
+
+                    <img
+                        src="${project.image}"
+                        alt="${project.title}"
+                        onerror="this.src='https://placehold.co/700x500/111827/ffffff?text=3D+Project+${index + 1}'"
+                    >
+
+                    <div class="image-overlay"></div>
+
+                    <div class="view-text">
+                        VIEW PROJECT
+                    </div>
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3>
+                        ${project.title}
+                    </h3>
+
+                    <span>
+                        Click to view details
+                    </span>
+
+                </div>
+
+            `;
+
+
+            card.addEventListener(
+                "click",
+                () => openDetails(project)
+            );
+
+
+            container.appendChild(card);
+
+        }
+    );
+
+}
+
+
+
+/* =====================================
+   DISPLAY ALL
+===================================== */
+
+createCards(
+    previousProjects,
+    "previousProjects"
+);
+
+
+createCards(
+    graduationProjects,
+    "graduationProjects"
+);
+
+
+createCards(
+    printedProducts,
+    "printedProducts"
+);
+
+
+
+/* =====================================
+   DETAILS MODAL
+===================================== */
+
+let selectedProject = null;
+
+
+function openDetails(project) {
+
+    selectedProject = project;
+
+
+    document.getElementById(
+        "modalImage"
+    ).src = project.image;
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent = project.title;
+
+
+    document.getElementById(
+        "modalDescription"
+    ).textContent =
+        project.description;
+
+
+    document.getElementById(
+        "modalPrice"
+    ).textContent =
+        project.price;
+
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.add("active");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+
+function closeDetails() {
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.remove("active");
+
+
+    document.body.style.overflow =
+        "auto";
+
+}
+
+
+
+/* =====================================
+   BOOKING
+===================================== */
+
+function openBooking() {
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.remove("active");
+
+
+    document.getElementById(
+        "bookingModal"
+    ).classList.add("active");
+
+}
+
+
+
+function closeBooking() {
+
+    document.getElementById(
+        "bookingModal"
+    ).classList.remove("active");
+
+
+    document.body.style.overflow =
+        "auto";
+
+}
+
+
+
+function submitBooking(event) {
+
+    event.preventDefault();
+
+
+    alert(
+        "Thank you! Your booking request has been received."
+    );
+
+
+    closeBooking();
+
+}
+
+
+
+/* =====================================
+   CLOSE WHEN CLICK OUTSIDE
+===================================== */
+
+window.addEventListener(
+    "click",
+    function(event) {
+
+
+        const details =
+            document.getElementById(
+                "detailsModal"
+            );
+
+
+        const booking =
+            document.getElementById(
+                "bookingModal"
+            );
+
+
+        if (
+            event.target === details
+        ) {
+
+            closeDetails();
+
+        }
+
+
+        if (
+            event.target === booking
+        ) {
+
+            closeBooking();
+
+        }
+
+    }
+);
+
+
+</script>
+</body>
+
+</html>
+
+
+
+
+
+

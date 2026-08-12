@@ -1,0 +1,1217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fabify 3D</title>
+  
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            width: 100%;
+            height: 70px;
+            background: #fff;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 50px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* LOGO */
+
+        .logo {
+            width: 180px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            color: #071f38;
+
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        /* NAVIGATION */
+
+        .nav {
+            flex: 1;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 35px;
+        }
+
+        .nav a {
+            text-decoration: none;
+
+            color: #071f38;
+
+            font-size: 15px;
+            font-weight: 500;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #078bb5;
+        }
+
+        .nav a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -8px;
+
+            width: 0;
+            height: 2px;
+
+            background: #078bb5;
+
+            transition: 0.3s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* RIGHT BUTTON */
+
+        .header-left {
+            width: 180px;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .quote-btn {
+            background: #078bb5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+
+            border-radius: 6px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .quote-btn:hover {
+            background: #056f92;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 5px 15px rgba(7,139,181,0.3);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            width: 100%;
+            height: 430px;
+
+            position: relative;
+
+            background-image:
+                linear-gradient(
+                    rgba(2, 28, 47, 0.78),
+                    rgba(2, 45, 60, 0.78)
+                ),
+                url("hero.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            width: 50%;
+            padding-left: 50px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+
+            max-width: 550px;
+
+            margin-bottom: 25px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+
+            background: #078bb5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 22px;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #056f92;
+
+            transform: translateY(-3px);
+        }
+
+        .hero-info {
+            margin-top: 15px;
+
+            color: #a8d9e9;
+
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .header {
+                padding: 0 20px;
+            }
+
+            .nav {
+                gap: 18px;
+            }
+
+            .nav a {
+                font-size: 13px;
+            }
+
+            .logo {
+                width: 130px;
+            }
+
+            .header-left {
+                width: 130px;
+            }
+
+            .quote-btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                height: auto;
+                min-height: 70px;
+
+                flex-wrap: wrap;
+
+                padding: 12px 15px;
+            }
+
+            .logo {
+                width: auto;
+            }
+
+            .nav {
+                order: 3;
+
+                width: 100%;
+
+                overflow-x: auto;
+
+                justify-content: center;
+
+                padding: 10px 0;
+
+                gap: 22px;
+            }
+
+            .header-left {
+                width: auto;
+                margin-left: auto;
+            }
+
+            .hero {
+                height: 500px;
+            }
+
+            .hero-content {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background: #078bb5;
+    color: #fff;
+    width: 100%;
+}
+
+/* Main Footer Container */
+
+.footer-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 60px;
+  background: #078bb5;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+/* ==============================
+   LOGO
+============================== */
+
+.footer-logo {
+    width: 35%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    transition: .4s ease;
+}
+
+.footer-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ==============================
+   COMPANY INFORMATION
+============================== */
+
+.footer-info {
+    width: 65%;
+}
+
+.footer-info h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+
+    color: #fff;
+
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-info h2::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 50px;
+    height: 3px;
+
+    background: #036576;
+
+    border-radius: 10px;
+}
+
+.footer-info p {
+    max-width: 700px;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #eaf8fc;
+
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.footer-contact a:hover {
+    color: #071f38;
+    transform: translateX(5px);
+}
+
+.footer-contact i {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.18);
+
+    color: #fff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+}
+
+/* ==============================
+   SOCIAL MEDIA
+============================== */
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    color: #fff;
+
+    background: rgba(255,255,255,.15);
+
+    transition: .35s;
+}
+
+.footer-social a:hover {
+    transform: translateY(-5px);
+}
+
+.footer-social .whatsapp:hover {
+    background: #25D366;
+}
+
+.footer-social .facebook:hover {
+    background: #1877F2;
+}
+
+.footer-social .instagram:hover {
+    background: #E4405F;
+}
+
+/* ==============================
+   FOOTER BOTTOM
+============================== */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.25);
+
+    text-align: center;
+
+    padding: 18px 20px;
+
+    background: #067a9f;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 13px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .footer-container {
+        padding: 45px 30px;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 35px;
+
+        text-align: center;
+    }
+
+    .footer-logo {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-logo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .footer-info {
+        width: 100%;
+    }
+
+    .footer-info h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-info p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-contact {
+        align-items: center;
+    }
+
+    .footer-contact a:hover {
+        transform: translateY(-2px);
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .footer-container {
+        padding: 35px 20px;
+    }
+
+    .footer-info h2 {
+        font-size: 21px;
+    }
+
+    .footer-info p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .footer-contact a {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+}
+
+
+
+.contact-section {
+    padding: 90px 8%;
+    background: #f5f7f9;
+}
+
+
+/* TOP CONTACT */
+
+.contact-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+
+    gap: 80px;
+    align-items: center;
+}
+
+
+/* LEFT TEXT */
+
+.contact-label {
+    color: #078bb5;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.contact-text h2 {
+    font-size: 44px;
+    line-height: 1.2;
+    color: #071f38;
+    margin: 15px 0 25px;
+}
+
+.contact-text h2 span {
+    color: #078bb5;
+}
+
+.contact-text p {
+    max-width: 650px;
+    color: #66727d;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* COMPANY CONTACT */
+
+.company-contact {
+    background: #fff;
+
+    padding: 40px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.08);
+}
+
+.company-contact h3 {
+    color: #078bb5;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.company-name {
+    color: #071f38;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 8px 0 30px;
+}
+
+
+/* CONTACT INFO */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.info-item > i {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f7fb;
+    color: #078bb5;
+
+    border-radius: 50%;
+}
+
+.info-item span {
+    display: block;
+    color: #89939c;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.info-item a {
+    color: #071f38;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* SOCIAL */
+
+.social-title {
+    margin-top: 30px;
+    margin-bottom: 12px;
+
+    color: #071f38;
+    font-weight: bold;
+}
+
+.contact-social {
+    display: flex;
+    gap: 12px;
+}
+
+.contact-social a {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+    text-decoration: none;
+
+    transition: .3s;
+}
+
+.contact-social a:hover {
+    transform: translateY(-5px);
+}
+
+.contact-social .whatsapp {
+    background: #25D366;
+}
+
+.contact-social .facebook {
+    background: #1877F2;
+}
+
+.contact-social .instagram {
+    background: #E4405F;
+}
+
+
+/* ================= FORM ================= */
+
+.contact-form-container {
+    max-width: 850px;
+    margin: 80px auto 0;
+
+    background: #fff;
+
+    padding: 50px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+}
+
+
+/* FORM HEADING */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-heading span {
+    color: #078bb5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.form-heading h2 {
+    color: #071f38;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.form-heading p {
+    color: #7b858e;
+    font-size: 14px;
+}
+
+
+/* FORM */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    color: #071f38;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: 1px solid #dce2e6;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #078bb5;
+
+    box-shadow: 0 0 0 3px rgba(7,139,181,.1);
+}
+
+
+/* SEND BUTTON */
+
+.send-btn {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #078bb5;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.send-btn:hover {
+    background: #056f92;
+
+    transform: translateY(-2px);
+}
+
+.send-btn i {
+    margin-left: 8px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 800px) {
+
+    .contact-section {
+        padding: 60px 20px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-text h2 {
+        font-size: 34px;
+    }
+
+    .company-contact {
+        padding: 30px;
+    }
+
+    .contact-form-container {
+        padding: 30px 20px;
+        margin-top: 50px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .contact-text h2 {
+        font-size: 29px;
+    }
+
+    .company-name {
+        font-size: 25px;
+    }
+
+}
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <a href="index.html">
+
+            <img src="photo_2026-08-08_19-51-47.jpg" alt="Fabify 3D">
+
+            <span>FABIFY 3D</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="about.html">
+            About Us
+        </a>
+
+        <a href="project.html">
+            Products
+        </a>
+
+        <a href="sales.html">
+            Sales
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <!-- BUTTON -->
+
+    <div class="header-left">
+
+        <a href="upload.html" class="quote-btn">
+            Get a Quote →
+        </a>
+
+    </div>
+
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            3D Printed.<br>
+            Built for You.
+        </h1>
+
+        <p>
+         Have a question or need a custom 3D print?
+         Contact us today and let us bring your idea to life.
+        </p>
+
+
+        <div class="hero-info">
+            ✓ Secure • Fast • Reliable
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- LEFT : TEXT -->
+        <div class="contact-text">
+
+            <span class="contact-label">CONTACT US</span>
+
+            <h2>
+                Let’s Bring Your
+                <span>3D Ideas to Life</span>
+            </h2>
+
+            <p>
+                Have a question about our 3D printing services?
+                Looking for a custom product, graduation project,
+                or a special design? Our team is ready to help you
+                turn your idea into a high-quality 3D printed product.
+            </p>
+
+            <p>
+                Contact us today and tell us what you need.
+                We will be happy to answer your questions, discuss
+                your project, and provide you with the best solution
+                for your needs.
+            </p>
+
+        </div>
+
+
+        <!-- RIGHT : COMPANY INFORMATION -->
+        <div class="company-contact">
+
+            <h3>Our Company</h3>
+
+            <p class="company-name">
+                FABIFY 3D
+            </p>
+
+            <div class="contact-info">
+
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span>Phone</span>
+                        <a href="tel:+01553863799">
+                            +01553863799
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>Email</span>
+                        <a href="Fabify3D.info@gmail.com">
+                           Fabify3D.info@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SOCIAL MEDIA -->
+
+            <div class="social-title">
+                Follow Us
+            </div>
+
+            <div class="contact-social">
+
+                <a href="https://wa.me/01553863799"
+                   target="_blank"
+                   class="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a href="#"
+                   class="facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="#"
+                   class="instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+        <img src="photo_2026-08-08_19-51-47.jpg" alt="Company Logo">
+    </div>
+
+    <!-- Company Information -->
+    <div class="footer-info">
+
+        <h2>About Us</h2>
+
+        <p>
+            We specialize in high-quality 3D printed products
+            and graduation projects. We provide creative and
+            customized solutions with professional designs,
+            precise printing, and high-quality materials to
+            turn ideas into real products.
+        </p>
+
+        <!-- Contact Information -->
+        <div class="footer-contact">
+
+              <!-- Contact Information -->
+        <div class="footer-contact">
+
+            <a href="tel:+01553863799">
+                <i class="fas fa-phone"></i>
+                <span>+01553863799</span>
+            </a>
+
+            <a href="mailto:Fabify3D.info@gmail.com">
+                <i class="fas fa-envelope"></i>
+                <span>Fabify3D.info@gmail.com</span>
+            </a>
+
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-social">
+
+            <a href="https://wa.me/01553863799"
+               target="_blank"
+               class="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <a href="#"
+               target="_blank"
+               class="facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="#"
+               target="_blank"
+               class="instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Copyright -->
+<div class="footer-bottom">
+    <p>
+        © 2026 Fabify 3D - All Rights Reserved
+    </p>
+</div>
+
+</body>
+
+</html>
+
+
